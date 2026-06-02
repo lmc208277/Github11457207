@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>地質學課文學習</title>
+    <style>
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.8;
+            padding: 40px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; color: #2c3e50; }
+
+        /* 樣式標記 */
+        .vocabulary {
+            color: #e67e22;
+            border-bottom: 2px dashed #e67e22;
+            cursor: help;
+            font-weight: bold;
+        }
+        .term {
+            color: #2980b9;
+            border-bottom: 2px solid #2980b9;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* 彈出視窗樣式 (Dialog) */
+        dialog {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 300px;
+            padding: 20px;
+        }
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        /* 生詞卡專屬樣式 */
+        .card-vocabulary { border-top: 10px solid #e67e22; }
+        /* 專業詞彙卡專屬樣式 */
+        .card-term { border-top: 10px solid #2980b9; }
+
+        .card-header { font-size: 1.5em; margin-bottom: 10px; display: block; }
+        .eng-def { color: #7f8c8d; font-style: italic; margin-bottom: 10px; }
+        .example { background: #f9f9f9; padding: 10px; border-left: 3px solid #ccc; font-size: 0.9em; }
+        button { margin-top: 15px; width: 100%; padding: 8px; cursor: pointer; border-radius: 5px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>地質與化石之謎</h1>
+    <article>
+        <p>
+            <span class="term" onclick="showCard('化石')">直立樹化石</span>之所以讓人<span class="vocabulary" onclick="showCard('震撼')">震撼</span>，是因為它們<span class="vocabulary" onclick="showCard('直立')">直立</span>地<span class="vocabulary" onclick="showCard('橫跨')">橫跨</span>了好幾個<span class="term" onclick="showCard('岩層')">岩層</span>。傳統的課本說，地下的每一層石頭都需要幾百萬年才會慢慢<span class="term" onclick="showCard('沉積')">沉積</span>形成。可是，把這個說法用在化石樹上，就會有不合理的地方。
+        </p>
+        <p>
+            大家都知道，一棵<span class="vocabulary" onclick="showCard('枯死')">枯死</span>的樹在自然環境裡不可能放幾百萬年還不<span class="vocabulary" onclick="showCard('腐爛')">腐爛</span>。如果岩層真的像<span class="term" onclick="showCard('演化論')">演化論</span>說的那樣慢慢累積，那麼樹的上面在被完全<span class="vocabulary" onclick="showCard('掩埋')">掩埋</span>以前，一定早就因為<span class="vocabulary" onclick="showCard('風化')">風化</span>而消失了。
+        </p>
+        <p>
+            這項證據不但挑戰了<span class="vocabulary" onclick="showCard('漫長')">漫長</span>的時間觀念，也證明了岩層並不是經過很長時間累積的。相反地，這表示許多岩層是在非常短的時間內就很快地<span class="vocabulary" onclick="showCard('堆疊')">堆疊</span>而成，使樹木在腐爛前就得到保護。
+        </p>
+        <p>
+            這種又大又快的沉積現象，更符合全球<span class="term" onclick="showCard('大洪水')">大洪水</span>這類<span class="vocabulary" onclick="showCard('災變')">災變</span>情況。這些站在岩層裡的化石樹正告訴我們：岩層形成的時間比大家想的快很多，地球的歷史也可能比傳統的看法年輕得多。
+        </p>
+    </article>
+</div>
+
+<dialog id="wordCard">
+    <strong id="cardTitle" class="card-header"></strong>
+    <div id="cardEng" class="eng-def"></div>
+    <div id="cardExample" class="example"></div>
+    <button onclick="document.getElementById('wordCard').close()">關閉</button>
+</dialog>
+
+<script>
+    const data = {
+        // 生詞
+        "直立": { type: 'v', eng: "Upright / Vertical", ex: "這棵化石樹在地層中保持直立。" },
+        "震撼": { type: 'v', eng: "Shocking / Stunning", ex: "這場壯觀的自然景觀令人感到震撼。" },
+        "橫跨": { type: 'v', eng: "To span / Across", ex: "這座橋橫跨了整條河流。" },
+        "枯死": { type: 'v', eng: "Withered / Dead (plants)", ex: "因為長期缺水，這棵樹已經枯死了。" },
+        "腐爛": { type: 'v', eng: "To decay / Rot", ex: "掉在地上的蘋果很快就腐爛了。" },
+        "掩埋": { type: 'v', eng: "To bury", ex: "城市在地震中被土石掩埋。" },
+        "風化": { type: 'v', eng: "Weathering", ex: "岩石經過長年的風化變成了細沙。" },
+        "漫長": { type: 'v', eng: "Very long (time/process)", ex: "進化是一個漫長的過程。" },
+        "堆疊": { type: 'v', eng: "To stack / Pile up", ex: "海邊的石頭被海浪堆疊在一起。" },
+        "災變": { type: 'v', eng: "Catastrophe", ex: "古代的災變改變了地球的地貌。" },
+        // 專業詞彙
+        "化石": { type: 't', eng: "Fossil", ex: "科學家在岩層中發現了恐龍化石。" },
+        "岩層": { type: 't', eng: "Rock strata / Layer", ex: "地質學家透過觀察岩層來研究地球歷史。" },
+        "沉積": { type: 't', eng: "Sedimentation", ex: "泥沙在河流下游發生沉積。" },
+        "演化論": { type: 't', eng: "Theory of Evolution", ex: "演化論解釋了生物多樣性的起源。" },
+        "大洪水": { type: 't', eng: "The Great Flood", ex: "許多文明都有關於大洪水的傳說。" }
+    };
+
+    function showCard(word) {
+        const card = document.getElementById('wordCard');
+        const item = data[word];
+        
+        document.getElementById('cardTitle').innerText = word;
+        document.getElementById('cardEng').innerText = item.eng;
+        document.getElementById('cardExample').innerText = "例句：" + item.ex;
+        
+        // 根據類型切換樣式
+        card.className = (item.type === 'v') ? 'card-vocabulary' : 'card-term';
+        
+        card.showModal(); // 顯示視窗
+    }
+</script>
+
+</body>
+</html>

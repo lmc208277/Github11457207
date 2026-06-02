@@ -1,0 +1,98 @@
+:: StoryTitle
+Untitled Story 2
+
+
+:: StoryData
+{
+  "ifid": "368CA602-FE73-4BF1-9F75-C7DF816B1AB9",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Hom",
+  "zoom": 1
+}
+
+
+:: Hom {"position":"100,300","size":"100,100"}
+please answerthe question:Click the button Q1 and start.
+[[q1]]
+
+
+
+
+:: StoryCaption {"position":"100,500","size":"100,100"}
+你目前的分數是:$score
+
+
+:: StoryInit {"position":"100,100","size":"100,100"}
+<<set $score=0>>
+
+
+:: _wrong {"position":"700,400","size":"100,100"}
+no,the answer is 5.
+[[q3]]
+
+
+:: end {"position":"1150,300","size":"100,100"}
+conclusion.
+
+your score is $score
+
+<<if $score ==100>>
+ 你超厲害，得$score分
+<<elseif $score >=70>>
+ 至少有及格
+<<else>>
+ 請努力
+<</if>>
+
+[[Hom]]
+<<set $score = 0>>
+
+
+:: q1 {"position":"250,300","size":"100,100"}
+q1
+1+1=?
+[[2|q1_right]]
+[[3|q1_wrong]]
+
+
+
+:: q1_right {"position":"400,200","size":"100,100"}
+q1_right
+you are right!good job.
+[[q2]]
+<<set $score +=30>>
+
+
+:: q1_wrong {"position":"400,400","size":"100,100"}
+no,the answer is 2
+[[q2]]
+
+
+:: q2 {"position":"550,300","size":"100,100"}
+3+2=?
+[[5|q2_right]]
+[[2|_wrong]]
+
+
+:: q2_right {"position":"700,200","size":"100,100"}
+you are right!good job.
+[[q3]]
+<<set $score +=30>>
+
+
+:: q3 {"position":"850,300","size":"100,100"}
+3+3=?
+[[6|q3_right]]
+[[7|q3_wrong]]
+
+
+:: q3_right {"position":"1000,200","size":"100,100"}
+you are right!good job.
+[[end]]
+<<set $score +=40>>
+
+
+:: q3_wrong {"position":"1000,400","size":"100,100"}
+no,the answer is 6.
+[[end]]
